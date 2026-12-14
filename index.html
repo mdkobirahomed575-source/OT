@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1557a6">
+<meta name="description" content="Amar.OT — গার্মেন্টস কর্মীদের হাজিরা, OT ও বেতনের হিসাব">
+<title>Amar.OT — আমার OT খাতা</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17263d;--muted:#718096;--line:#e4eaf2;--blue:#1764bd;--blue-soft:#eaf2ff;--green:#078568;--green-soft:#e6f7f1;--orange:#a86b00;--orange-soft:#fff4dc;--red:#c43e4b;--purple:#7250a8;--shadow:0 8px 26px #1d35500d;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali","Noto Sans",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:920px;margin:auto;padding:0 14px calc(100px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 13px;gap:10px}.brand{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#1557a6,#10a17c);display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;box-shadow:0 5px 15px #1557a633}.brand h1{font-size:20px;margin:0;font-weight:850}.brand small{font-size:11px;color:var(--muted)}.top-actions{display:flex;gap:7px}
+.btn,.iconbtn{border:0;border-radius:12px;padding:10px 13px;background:#fff;color:var(--ink);box-shadow:0 2px 8px #1c35500c}.btn.primary{background:var(--blue);color:#fff}.btn.soft{background:var(--blue-soft);color:var(--blue)}.btn.green{background:var(--green);color:#fff}.btn.danger{background:#fff0f1;color:var(--red)}.btn:disabled{opacity:.5}
+.hero{background:linear-gradient(115deg,#123d72,#216bbd 58%,#079779);color:#fff;border-radius:23px;padding:20px;box-shadow:0 12px 28px #145ba526}.hero small{opacity:.85}.hero h2{font-size:25px;margin:5px 0}.hero p{font-size:13px;margin:0 0 13px;opacity:.9}.hero .btn{background:#fff;color:#174e8a;font-weight:750}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px;gap:10px}.section-head h3{font-size:16px;margin:0}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.stat{padding:14px;min-width:0}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:21px;margin:5px 0;overflow-wrap:anywhere}.card{padding:14px;margin-bottom:12px}.muted{color:var(--muted)}.note{padding:11px 12px;border-radius:12px;background:#f1f6ff;color:#4e6688;font-size:12px;line-height:1.6}
+.panel{display:none}.panel.active{display:block}.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:center}.tabbar{width:min(920px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tab{border:0;background:transparent;color:#7b8798;border-radius:12px;padding:7px 2px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.tab .ico{font-size:19px}.tab.active{background:var(--blue-soft);color:var(--blue);font-weight:800}
+.monthnav{display:flex;align-items:center;justify-content:space-between;gap:8px}.monthnav button{border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 13px;font-size:18px}.monthtitle{text-align:center;flex:1}.monthtitle strong{display:block;font-size:16px}.monthtitle small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}.calday{text-align:center;font-size:10px;color:var(--muted);font-weight:800;padding:5px 0}.calcell{min-width:0;min-height:77px;padding:5px 2px;border:1px solid transparent;border-radius:10px;background:#f5f7fa;color:var(--ink);text-align:center;overflow:hidden}.calcell .en{font-size:14px;font-weight:850;display:block}.calcell .bn{font-size:10px;display:block;color:#52647b;margin-top:1px}.calcell .ar{font-size:9px;display:block;color:#8994a4}.calcell .event{display:block;font-size:9px;line-height:1.15;margin-top:3px;white-space:normal;overflow-wrap:anywhere;color:#9b6500;font-weight:750}.calcell.present{background:var(--green-soft);border-color:#c8eee2}.calcell.absent{background:#fff0f1;color:var(--red)}.calcell.leave{background:#f2edfa;color:var(--purple)}.calcell.friday{background:#edf3ff;color:#315e9e}.calcell.holiday{background:var(--orange-soft);border-color:#f4dfae}.calcell.selected{outline:2px solid var(--blue);outline-offset:1px}.calcell.today .en{color:var(--blue)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:11px}.legend span{white-space:nowrap}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#53647b;font-weight:750}.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid #dce4ee;border-radius:11px;background:#fff;padding:11px;color:var(--ink);outline:none}.field textarea{min-height:68px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#82aef0;box-shadow:0 0 0 3px #1764bd13}
+.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.pill{font-size:10px;border-radius:30px;padding:5px 9px;background:#eef2f7;color:#53647b;white-space:nowrap}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions .btn{flex:1}.daylist{display:flex;flex-direction:column;gap:8px}.dayitem{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.dayitem b{font-size:12px}.dayitem small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.smallbtn{font-size:11px;padding:7px 9px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right}th{color:var(--muted);background:#f8fafc}.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}.hide{display:none!important}.report-sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;color:#1d2d40;overflow:hidden}.report-head{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:2px solid #1d5b91;padding-bottom:7px;margin-bottom:6px}.report-head h2{font-size:16px;margin:0 0 3px}.report-head small{display:block;color:#60738a;font-size:10px}.report-table{font-size:9px}.report-table th,.report-table td{padding:3px 4px;border:1px solid #e0e6ed}.report-summary{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.report-summary>div{background:#f5f8fb;border:1px solid #e0e6ed;border-radius:7px;padding:7px;display:flex;flex-direction:column;gap:3px;font-size:10px}.report-summary strong{color:#08724d;font-size:14px}.selected-dates{font-size:9px;line-height:1.45;margin-top:7px;padding-top:5px;border-top:1px solid #e0e6ed}.report-foot{font-size:8px;color:#8492a3;margin-top:6px}.toast{position:fixed;z-index:30;bottom:88px;left:50%;transform:translateX(-50%);background:#17263d;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;display:none;max-width:90%;text-align:center}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.calcell{min-height:92px;padding:7px 3px}.calcell .event{font-size:10px}.calcell .bn{font-size:11px}}
+@media(max-width:380px){.app{padding-left:9px;padding-right:9px}.calcell{min-height:68px}.calcell .event{font-size:8px}.calcell .ar{font-size:8px}.calcell .en{font-size:13px}.stat{padding:11px}.stat strong{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="brand"><div class="logo">🧾</div><div><h1>Amar.OT</h1><small>আমার হাজিরা • ওভারটাইম • বেতন খাতা</small></div></div><div class="top-actions"><button class="iconbtn" id="themeBtn" title="থিম">◐</button><button class="iconbtn" id="installBtn" hidden>＋</button></div></header>
+
+<section id="home" class="panel active">
+ <div class="hero"><small>আপনার কাজের হিসাব, এক জায়গায়</small><h2>Amar.OT</h2><p>প্রতিদিনের হাজিরা, ওভারটাইম ও বেতনের সহজ হিসাব</p><button class="btn" onclick="go('calendar')">আজকের হিসাব লিখুন →</button></div>
+ <div class="section-head"><h3>এই মাসের সারসংক্ষেপ</h3><small id="homeMonth"></small></div>
+ <div class="grid" id="homeWidgets">
+  <div class="stat" data-widget="total"><span>💰 আনুমানিক মোট বেতন</span><strong id="sTotal">৳০</strong><span>সব বিলসহ</span></div>
+  <div class="stat" data-widget="attendance"><span>👷 জেনারেল ডিউটি</span><strong id="sPresent">০ দিন</strong><span id="sLeave">ছুটি: ০ দিন</span></div>
+  <div class="stat" data-widget="ot"><span>⏱️ মোট ওভারটাইম</span><strong id="sOT">০ ঘণ্টা</strong><span>এই মাসে</span></div>
+  <div class="stat" data-widget="tiffin"><span>🍱 টিফিন বিল</span><strong id="sTiffin">৳০</strong><span id="sTiffinCount">০ দিন</span></div>
+ </div>
+ <div class="grid" style="margin-top:10px">
+  <div class="stat" data-widget="tiffinCount"><span>🍱 মোট টিফিন</span><strong id="sTiffinCountBig">০ টি</strong><span>এই মাসে</span></div>
+  <div class="stat" data-widget="salaryDue"><span>💵 বেতন আসতে বাকি</span><strong id="sSalaryDue">—</strong><span id="sSalaryDate">বেতনের তারিখ সেট করুন</span></div>
+ </div>
+ <div class="section-head"><h3>⚡ দ্রুত কাজ</h3></div>
+ <div class="actions"><button class="btn primary" onclick="go('calendar')">📅 দৈনিক হিসাব</button><button class="btn soft" onclick="go('salary')">📊 মাসিক রিপোর্ট</button><button class="btn soft" onclick="exportBackup()">💾 ব্যাকআপ</button></div>
+ <div class="card" style="margin-top:12px" id="homeCustomize"><div class="row between"><b>🎛️ হোমপেজ সাজান</b><button class="btn soft smallbtn" id="toggleHomeCustomize">⚙️ সাজান</button></div><div id="homeCustomizeBody" class="hide" style="margin-top:10px"><div class="formgrid"><label><input type="checkbox" data-home-widget="total" checked> 💰 মোট বেতন</label><label><input type="checkbox" data-home-widget="attendance" checked> 👷 হাজিরা</label><label><input type="checkbox" data-home-widget="ot" checked> ⏱️ OT ঘণ্টা</label><label><input type="checkbox" data-home-widget="tiffin" checked> 🍱 টিফিন বিল</label><label><input type="checkbox" data-home-widget="tiffinCount" checked> 🍱 টিফিন সংখ্যা</label><label><input type="checkbox" data-home-widget="salaryDue" checked> 💵 বেতন আসতে বাকি</label></div><small class="muted">যে হিসাব দেখতে চান সেটিতে টিক দিন।</small></div></div>
+ <div class="card" style="margin-top:12px"><b>🍱 টিফিন বিলের নিয়ম</b><p class="muted" style="font-size:13px;margin-bottom:0">এক দিনে OT কমপক্ষে ৫ ঘণ্টা হলে ৪০ টাকা। ৫ ঘণ্টার কম হলে ০ টাকা। ৫ ঘণ্টার বেশি হলেও এক দিনের টিফিন ৪০ টাকাই থাকবে।</p></div>
+</section>
+
+<section id="calendar" class="panel">
+ <div class="section-head"><h3>📅 বাংলা পঞ্জিকা</h3><small>তারিখে চাপ দিন</small></div>
+ <div class="card">
+  <div class="monthnav"><button id="prevMonth">‹</button><div class="monthtitle"><strong id="calMonth"></strong><small id="calSub"></small></div><button id="nextMonth">›</button></div>
+  <div class="calendar" id="calendarGrid"></div>
+  <div class="legend"><span>🟢 ডিউটি</span><span>🔵 শুক্রবার</span><span>🟠 সরকারি/বিশেষ দিবস</span><span>🟣 ছুটি</span><span>🔴 অনুপস্থিত</span></div>
+  <p class="note" style="margin-bottom:0">🇧🇩 বাংলা পঞ্জিকার মাস অনুযায়ী দিন দেখানো হয়। প্রতিটি ঘরে ইংরেজি তারিখ, বাংলা তারিখ, বার/দিবস ও হিজরি তারিখ থাকবে। কোনো তারিখে চাপ দিলেই নিচে সেই দিনের OT ও টিফিন হিসাবের অপশন খুলবে।</p>
+ </div>
+ <div class="card hide" id="dayEditorCard">
+  <div class="row between"><div><b id="editDateTitle">তারিখ নির্বাচন করুন</b><small id="editWeekday" class="muted" style="display:block"></small></div><span id="dateStatus" class="pill">—</span></div>
+  <div id="eventInfo" class="note hide" style="margin-top:10px"></div>
+  <div class="formgrid" style="margin-top:13px">
+   <div class="field full"><label>আজকের ডিউটি / ছুটির ধরন</label><select id="status">
+    <option value="present">🟢 জেনারেল ডিউটি / উপস্থিত</option><option value="absent">🔴 অনুপস্থিত</option><option value="friday">🔵 শুক্রবার / সাপ্তাহিক বন্ধ</option><option value="public">🏛️ সরকারি ছুটি</option><option value="factory">🏭 কারখানার ছুটি</option><option value="casual">🌿 নৈমিত্তিক ছুটি</option><option value="sick">🤒 অসুস্থতাজনিত ছুটি</option><option value="annual">🏖️ বার্ষিক ছুটি</option><option value="other">📝 অন্যান্য ছুটি</option>
+   </select></div>
+   <div class="field full" id="holidayNameWrap"><label>ছুটির নাম / কারণ (প্রয়োজনে)</label><input id="holidayName" placeholder="যেমন: কারখানার ঈদের ছুটি"></div>
+   <div class="field"><label>⏱️ ওভারটাইম (ঘণ্টা)</label><input id="otHours" type="number" min="0" step="0.5" placeholder="০"></div>
+   <div class="field"><label>🍱 টিফিন বিল (অটো)</label><input id="tiffinDisplay" value="৳০" readonly></div>
+   <div class="field"><label>🕒 জেনারেল ডিউটি (ঘণ্টা)</label><input id="workedHours" type="number" min="0" step="0.5" placeholder="৮"></div>
+   <div class="field"><label>➕ অন্যান্য আয় (৳)</label><input id="otherEarning" type="number" min="0" placeholder="০"></div>
+   <div class="field"><label>➖ দৈনিক কর্তন (৳)</label><input id="dayDeduction" type="number" min="0" placeholder="০"></div>
+   <div class="field full"><label>📝 নোট / বিস্তারিত</label><textarea id="dayNotes" placeholder="আজকের কাজ বা ছুটির বিস্তারিত লিখুন"></textarea></div>
+  </div>
+  <div class="actions"><button class="btn primary" id="saveDay">💾 হিসাব সেভ করুন</button><button class="btn danger" id="deleteDay">🗑️ এই দিনের হিসাব মুছুন</button></div>
+ </div>
+ <div class="section-head"><h3>এই মাসের রেকর্ড</h3><small id="recordCount">০</small></div><div class="daylist" id="dayList"></div>
+</section>
+
+<section id="salary" class="panel">
+ <div class="section-head"><h3>📊 মাসিক রিপোর্ট</h3><small id="reportMonth"></small></div>
+ <div class="card"><div class="row between"><b>আনুমানিক মোট বেতন</b><strong id="rTotal" style="font-size:23px;color:var(--green)">৳০</strong></div><div class="tablewrap" style="margin-top:12px"><table><tbody id="salaryRows"></tbody></table></div><p class="note" style="margin-bottom:0">এটি আপনার দেওয়া বেসিক, OT রেট, টিফিন ও কর্তনের তথ্য দিয়ে আনুমানিক হিসাব। কারখানার প্রকৃত পে-স্লিপের সঙ্গে মিলিয়ে নেবেন।</p></div>
+ <div class="card"><b>📄 এক পৃষ্ঠার সম্পূর্ণ মাসিক রিপোর্ট</b><p class="muted" style="font-size:12px;line-height:1.6">একই A4 পৃষ্ঠায় মাসের প্রতিদিনের হিসাব, যেসব তারিখে আপনি তথ্য সেভ করেছেন সেই তারিখগুলোর তালিকা, এবং মাসের মোট হিসাব থাকবে।</p><div class="actions"><button class="btn primary" onclick="printReport()">📄 PDF সেভ / প্রিন্ট</button><button class="btn soft" onclick="downloadReportImage()">🖼️ JPG ছবি ডাউনলোড</button><button class="btn soft" onclick="downloadReportPNG()">🌄 PNG ছবি ডাউনলোড</button></div><div id="reportPreview" style="margin-top:12px"></div></div>
+ <div class="actions"><button class="btn soft" onclick="exportCSV()">📑 CSV ডাউনলোড</button><button class="btn soft" onclick="exportBackup()">💾 ব্যাকআপ</button></div>
+</section>
+
+<section id="settings" class="panel">
+ <div class="section-head"><h3>সেটিংস</h3></div>
+ <div class="card">
+  <b>👤 কর্মীর পরিচিতি</b><div class="formgrid" style="margin-top:12px">
+   <div class="field"><label>👤 আপনার নাম</label><input id="workerName" placeholder="নাম"></div><div class="field"><label>🪪 আইডি / কার্ড নম্বর</label><input id="employeeId" placeholder="ঐচ্ছিক"></div><div class="field full"><label>🏭 কারখানার নাম</label><input id="factoryName" placeholder="কারখানার নাম"></div><div class="field full"><label>🧵 পদবি</label><input id="designation" placeholder="যেমন: অপারেটর"></div>
+  </div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+  <b>💰 বেতন নির্ধারণ</b><div class="formgrid" style="margin-top:12px">
+   <div class="field"><label>💵 মাসিক বেসিক বেতন (৳)</label><input id="basic" type="number" min="0"></div>
+   <div class="field"><label>বেতন গণনার দিন</label><select id="divisor"><option value="26">২৬ দিন</option><option value="30">৩০ দিন</option><option value="31">৩১ দিন</option></select></div>
+   <div class="field"><label>⏱️ OT প্রতি ঘণ্টার টাকা (৳)</label><input id="otRate" type="number" min="0"></div>
+   <div class="field"><label>🎁 মাসিক বোনাস (৳)</label><input id="bonus" type="number" min="0"></div>
+   <div class="field"><label>🍱 টিফিন বিল (প্রতি দিন ৳)</label><input id="tiffinRate" type="number" min="0"></div>
+   <div class="field"><label>⏱️ টিফিন পেতে OT (ঘণ্টা)</label><input id="tiffinMinHours" type="number" min="0" step="0.5"></div>
+   <div class="field"><label>➕ অন্যান্য মাসিক আয় (৳)</label><input id="otherIncome" type="number" min="0"></div>
+   <div class="field"><label>➖ মাসিক অন্যান্য কর্তন (৳)</label><input id="monthlyDeduct" type="number" min="0"></div>
+   <div class="field"><label>📆 বেতন পাওয়ার তারিখ</label><input id="payday" type="number" min="1" max="31"></div>
+   <div class="field"><label>➖ অনুপস্থিতির কর্তন</label><select id="deductAbsent"><option value="yes">হ্যাঁ</option><option value="no">না</option></select></div>
+  </div>
+  <div class="actions"><button class="btn primary" id="saveSettings">💾 সেটিংস সেভ করুন</button></div>
+ </div>
+ <div class="card">
+  <b>🏭 কারখানার ছুটি যোগ করুন</b><div class="formgrid" style="margin-top:10px"><div class="field"><label>📅 ছুটির তারিখ</label><input id="holidayDate" type="date"></div><div class="field"><label>📝 ছুটির নাম</label><input id="customHolidayName" placeholder="যেমন: ঈদের ছুটি"></div></div><div class="actions"><button class="btn soft" id="addCustomHoliday">➕ ছুটি যোগ করুন</button></div><div id="customHolidayList" class="daylist" style="margin-top:10px"></div>
+ </div>
+ <div class="card"><b>ডেটা ও ব্যাকআপ</b><p class="muted" style="font-size:12px;line-height:1.6">আপনার হিসাব এই ফোনের ব্রাউজারেই থাকে। ফোন বা ব্রাউজার বদলানোর আগে ব্যাকআপ ডাউনলোড করে রাখুন।</p><div class="actions"><button class="btn soft" onclick="exportBackup()">💾 ব্যাকআপ ডাউনলোড</button><label class="btn soft" for="restoreFile" style="text-align:center">ব্যাকআপ Restore</label><input id="restoreFile" class="hide" type="file" accept="application/json"></div></div>
+ <div class="card"><b>ক্যালেন্ডারের ছুটির তথ্য</b><p class="muted" style="font-size:12px;line-height:1.6">২০২৭ সালের সরকারি গেজেটের সাধারণ, নির্বাহী আদেশ ও ঐচ্ছিক ছুটির তারিখ যুক্ত আছে। চাঁদনির্ভর তারিখ পরিবর্তিত হতে পারে। পরবর্তী বছরের সরকারি গেজেট প্রকাশ হলে নতুন তারিখ যোগ করতে হবে।</p></div>
+</section>
+
+<section id="about" class="panel">
+ <div class="card"><div class="logo" style="width:58px;height:58px;font-size:23px">OT</div><h2 style="margin:12px 0 3px">Amar.OT</h2><b>Kobir Ahomed</b><p class="muted" style="font-size:13px;line-height:1.7">গার্মেন্টস কর্মীদের হাজিরা, ওভারটাইম, ছুটি ও বেতনের হিসাব সহজে রাখার জন্য তৈরি। এই অ্যাপের হিসাব আপনার নিজের ডিভাইসে সংরক্ষিত থাকে।</p><span class="pill">মেয়াদবিহীন • অফলাইন ব্যবহার</span></div>
+</section>
+</main>
+<nav class="tabs"><div class="tabbar">
+ <button class="tab active" data-tab="home"><span class="ico">🏠</span>হোম</button><button class="tab" data-tab="calendar"><span class="ico">📅</span>পঞ্জিকা</button><button class="tab" data-tab="salary"><span class="ico">📊</span>রিপোর্ট</button><button class="tab" data-tab="settings"><span class="ico">⚙️</span>সেটিংস</button><button class="tab" data-tab="about"><span class="ico">ℹ️</span>পরিচিতি</button>
+</div></nav>
+<div id="toast" class="toast"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id), STORE='otkhata-final-v2';
+const bnMonths=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+const enMonths=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const daysBn=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const weekShort=['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'];
+const bnDigits=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[+d]);
+const keyDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseDate=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const money=n=>'৳'+Math.round(Number(n)||0).toLocaleString('en-US');
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function blank(){return {settings:{basic:0,divisor:26,otRate:0,bonus:0,tiffinRate:40,tiffinMinHours:5,otherIncome:0,monthlyDeduct:0,payday:7,deductAbsent:'no',homeWidgets:{total:true,attendance:true,ot:true,tiffin:true,tiffinCount:true,salaryDue:true}},records:{},holidays:{}}}
+function load(){try{let raw=localStorage.getItem(STORE)||localStorage.getItem('otKhataData_v1')||localStorage.getItem('amarOT_private_v1')||'{}';let x=JSON.parse(raw),base=blank();if(x.data)x=x.data;if(x.days){const s=x.settings||{};base.settings={...base.settings,basic:+s.basic||0,otRate:s.rateMode==='custom'?(+s.otRate||0):((+s.basic||0)/208*2),bonus:+s.bonus||0,monthlyDeduct:+s.monthlyDeduction||0,payday:+s.payDay||7,divisor:26,deductAbsent:'no'};Object.entries(x.days).forEach(([k,r])=>{const map={general:'present',leave:'casual',factory:'factory',govt:'public',weekly:'friday',other:'other',none:r.worked==='yes'?'present':'other'};base.records[k]={status:map[r.duty]||'present',customHoliday:r.dayName||'',holidayName:r.dayName||'',otHours:+r.ot||0,workedHours:r.worked==='yes'?8:0,tiffinAmount:(+r.ot||0)>=5?40:0,otherEarning:+r.otherBill||0,dayDeduction:+r.deduction||0,notes:r.note||'',paidLeave:r.paidLeave||'yes'};});base.holidays=x.holidays||{};if(x.theme==='dark')base.theme='dark';return base;}if(x.records){base.settings={...base.settings,...(x.settings||{})};base.records=x.records||{};base.holidays=x.holidays||{};base.theme=x.theme||'light';return base;}return base}catch(e){return blank()}}
+let data=load(), today=new Date(), viewYear=today.getFullYear(), viewMonth=today.getMonth(), selectedDate=keyDate(today), deferredInstall=null;
+function persist(){localStorage.setItem(STORE,JSON.stringify(data));renderAll()}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>$('toast').style.display='none',2200)}
+function go(tab){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='calendar')renderCalendar();if(tab==='salary'){renderSalary();renderReportPreview();}window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+
+/* Bangladesh revised Bangla calendar: year starts 14 April; first five months 31 days,
+   next five 30 days, Falgun 29/30 according to Gregorian leap year, Chaitra 30. */
+function banglaDate(d){
+ const y=d.getFullYear(), start=new Date(y,3,14);
+ let by=y-593, startYear=start;
+ if(d<startYear){by=y-594;startYear=new Date(y-1,3,14)}
+ let offset=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(startYear.getFullYear(),3,14))/86400000);
+ const leap=((startYear.getFullYear()+1)%4===0 && ((startYear.getFullYear()+1)%100!==0 || (startYear.getFullYear()+1)%400===0));
+ const lens=[31,31,31,31,31,30,30,30,30,30,leap?30:29,30];
+ let m=0;while(m<11&&offset>=lens[m]){offset-=lens[m];m++}
+ return {day:offset+1,month:bnMonths[m],year:by};
+}
+function bnMonthLen(by,mi){const gy=by+594,leap=(gy%4===0&&(gy%100!==0||gy%400===0));return mi<5?31:(mi===10?(leap?30:29):30)}
+function bnMonthStart(by,mi){const d=new Date(by+593,3,14);for(let i=0;i<mi;i++)d.setDate(d.getDate()+bnMonthLen(by,i));return d}
+function bnMonthOf(d){const b=banglaDate(d);return {year:b.year,month:bnMonths.indexOf(b.month)}}
+let bnViewYear=banglaDate(today).year,bnViewMonth=bnMonths.indexOf(banglaDate(today).month);
+function hijriDate(d){
+ try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'short'}).format(d)}catch(e){
+  try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'short'}).format(d)}catch(_){return '—'}
+ }
+}
+function dateLabel(d){const b=banglaDate(d);return `${bnDigits(d.getDate())} ${enMonths[d.getMonth()]} ${bnDigits(d.getFullYear())} · ${bnDigits(b.day)} ${b.month} ${bnDigits(b.year)}`}
+function dayLabel(d){return `${daysBn[d.getDay()]} · ${new Intl.DateTimeFormat('en',{weekday:'long'}).format(d)}`}
+
+/* Official Bangladesh Gazette 2027: general holidays, executive-order holidays,
+   and optional observances. Moon-dependent dates are marked as provisional. */
+const holidayList=[
+ ['2026-02-04','শব-ই-বরাত','সরকারি ছুটি',1],
+ ['2026-02-21','শহিদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস','সাধারণ ছুটি',1],
+ ['2026-03-17','শব-ই-কদর','সরকারি ছুটি',1],
+ ['2026-03-19','ঈদুল ফিতরের ছুটি','সরকারি ছুটি',1],['2026-03-20','জুমাতুল বিদা / ঈদুল ফিতরের ছুটি','সরকারি ছুটি',1],['2026-03-21','ঈদুল ফিতর','সাধারণ ছুটি',1],['2026-03-22','ঈদুল ফিতরের ছুটি','সরকারি ছুটি',1],['2026-03-23','ঈদুল ফিতরের ছুটি','সরকারি ছুটি',1],
+ ['2026-03-26','স্বাধীনতা ও জাতীয় দিবস','সাধারণ ছুটি',1],
+ ['2026-04-13','চৈত্র সংক্রান্তি (নির্দিষ্ট পার্বত্য জেলা)','আঞ্চলিক সরকারি ছুটি',1],
+ ['2026-04-14','পহেলা বৈশাখ / বাংলা নববর্ষ','সরকারি ছুটি',1],
+ ['2026-05-01','মে দিবস / বুদ্ধ পূর্ণিমা','সাধারণ ছুটি',1],
+ ['2026-05-26','ঈদুল আজহার ছুটি','সরকারি ছুটি',1],['2026-05-27','ঈদুল আজহার ছুটি','সরকারি ছুটি',1],['2026-05-28','ঈদুল আজহা','সাধারণ ছুটি',1],['2026-05-29','ঈদুল আজহার ছুটি','সরকারি ছুটি',1],['2026-05-30','ঈদুল আজহার ছুটি','সরকারি ছুটি',1],['2026-05-31','ঈদুল আজহার ছুটি','সরকারি ছুটি',1],
+ ['2026-06-26','আশুরা','সরকারি ছুটি',1],['2026-08-05','জুলাই গণ-অভ্যুত্থান দিবস','সাধারণ ছুটি',1],['2026-08-26','ঈদে মিলাদুন্নবী (সা.)','সাধারণ ছুটি',1],['2026-09-04','জন্মাষ্টমী','সাধারণ ছুটি',1],['2026-10-20','দুর্গাপূজা — নবমী','সরকারি ছুটি',1],['2026-10-21','দুর্গাপূজা — বিজয়া দশমী','সাধারণ ছুটি',1],['2026-12-16','বিজয় দিবস','সাধারণ ছুটি',1],['2026-12-25','বড়দিন','সাধারণ ছুটি',1],
+ ['2027-01-24','শব-ই-বরাত','সরকারি ছুটি',1],
+ ['2027-02-21','শহিদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস','সাধারণ ছুটি',1],
+ ['2027-03-05','জুমাতুল বিদা','সাধারণ ছুটি',1],
+ ['2027-03-07','শব-ই-কদর','সরকারি ছুটি',1],
+ ['2027-03-08','ঈদুল ফিতরের ছুটি','সরকারি ছুটি',1],['2027-03-09','ঈদুল ফিতরের ছুটি','সরকারি ছুটি',1],
+ ['2027-03-10','ঈদুল ফিতর','সাধারণ ছুটি',1],['2027-03-11','ঈদুল ফিতরের ছুটি','সরকারি ছুটি',1],['2027-03-12','ঈদুল ফিতরের ছুটি','সরকারি ছুটি',1],
+ ['2027-03-26','স্বাধীনতা ও জাতীয় দিবস','সাধারণ ছুটি',1],
+ ['2027-04-13','চৈত্র সংক্রান্তি (নির্দিষ্ট পার্বত্য জেলা)','সরকারি/আঞ্চলিক',1],
+ ['2027-04-14','পহেলা বৈশাখ / বাংলা নববর্ষ','সরকারি ছুটি',1],
+ ['2027-05-01','মে দিবস','সাধারণ ছুটি',1],
+ ['2027-05-15','ঈদুল আজহার ছুটি','সরকারি ছুটি',1],['2027-05-16','ঈদুল আজহার ছুটি','সরকারি ছুটি',1],
+ ['2027-05-17','ঈদুল আজহা','সাধারণ ছুটি',1],['2027-05-18','ঈদুল আজহার ছুটি','সরকারি ছুটি',1],['2027-05-19','ঈদুল আজহার ছুটি','সরকারি ছুটি',1],['2027-05-20','ঈদুল আজহার ছুটি','সরকারি ছুটি',1],
+ ['2027-05-20','বুদ্ধ পূর্ণিমা','সাধারণ ছুটি',1],
+ ['2027-06-16','আশুরা','সরকারি ছুটি',1],
+ ['2027-08-05','জুলাই গণ-অভ্যুত্থান দিবস','সাধারণ ছুটি',1],
+ ['2027-08-15','ঈদে মিলাদুন্নবী (সা.)','সাধারণ ছুটি',1],
+ ['2027-08-25','জন্মাষ্টমী','সাধারণ ছুটি',1],
+ ['2027-10-09','দুর্গাপূজা — নবমী','সরকারি ছুটি',1],['2027-10-10','দুর্গাপূজা — বিজয়া দশমী','সাধারণ ছুটি',1],
+ ['2027-11-07','জাতীয় বিপ্লব ও সংহতি দিবস','সাধারণ ছুটি',1],
+ ['2027-12-16','বিজয় দিবস','সাধারণ ছুটি',1],['2027-12-25','বড়দিন','সাধারণ ছুটি',1],
+ /* Optional observances from the same Gazette; shown as observances, not automatic factory leave. */
+ ['2027-01-06','শব-ই-মিরাজ (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],['2027-02-11','সরস্বতী পূজা (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],
+ ['2027-02-20','মাঘী পূর্ণিমা (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],['2027-03-06','শিবরাত্রি ব্রত (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],
+ ['2027-03-13','ঈদুল ফিতরের পরের তৃতীয় দিন (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],['2027-03-22','দোলযাত্রা (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],
+ ['2027-03-25','পুণ্য বৃহস্পতিবার (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],['2027-03-26','পুণ্য শুক্রবার (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],
+ ['2027-03-27','পুণ্য শনিবার (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],['2027-03-28','ইস্টার সানডে (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],
+ ['2027-04-04','হরিচাঁদ ঠাকুরের আবির্ভাব (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],['2027-04-12','বৈসাবি (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],
+ ['2027-04-15','বৈসাবি (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],['2027-05-21','ঈদুল আজহার পরের চতুর্থ দিন (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],
+ ['2027-07-18','আষাঢ়ী পূর্ণিমা (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],['2027-07-28','আখেরি চাহার সোমা (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],
+ ['2027-09-13','ফাতেহা-ই-ইয়াজদাহম (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],['2027-09-15','মধু পূর্ণিমা (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],
+ ['2027-09-30','মহালয়া (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],['2027-10-07','দুর্গাপূজা — সপ্তমী (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],
+ ['2027-10-08','দুর্গাপূজা — অষ্টমী (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],['2027-10-14','লক্ষ্মী পূজা / প্রবারণা পূর্ণিমা (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],
+ ['2027-10-28','শ্যামা পূজা (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],['2027-12-24','বড়দিনের আগের দিন (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0],
+ ['2027-12-26','বড়দিনের পরের দিন / শব-ই-মিরাজ (ঐচ্ছিক)','ঐচ্ছিক ছুটি',0]
+];
+const holidayMap={};holidayList.forEach(([date,name,type,official])=>(holidayMap[date]??=[]).push({name,type,official:!!official}));
+function eventsFor(k){const h=data.holidays?.[k],all=[...(holidayMap[k]||[]),...(h?[{name:h,type:'কারখানার ছুটি',official:false}]:[]),...(data.records[k]?.customHoliday?[{name:data.records[k].customHoliday,type:'কারখানার ছুটি',official:false}]:[])];return all.filter((x,i)=>all.findIndex(y=>y.name===x.name)===i)}
+function statusText(s){return ({present:'জেনারেল ডিউটি',absent:'অনুপস্থিত',friday:'শুক্রবার / সাপ্তাহিক বন্ধ',public:'সরকারি ছুটি',factory:'কারখানার ছুটি',casual:'নৈমিত্তিক ছুটি',sick:'অসুস্থতাজনিত ছুটি',annual:'বার্ষিক ছুটি',other:'অন্যান্য ছুটি'})[s]||'—'}
+function statusClass(s){if(s==='present')return'present';if(s==='absent')return'absent';if(s==='friday')return'friday';if(['public','factory'].includes(s))return'holiday';if(s)return'leave';return''}
+function monthPrefix(){return `${viewYear}-${String(viewMonth+1).padStart(2,'0')}-`}
+function recordsThisMonth(){return Object.entries(data.records).filter(([k])=>{const b=banglaDate(parseDate(k));return b.year===bnViewYear&&b.month===bnMonths[bnViewMonth]}).sort((a,b)=>a[0].localeCompare(b[0]))}
+function tiffinFor(ot){const s=data.settings;return Number(ot)>=(Number(s.tiffinMinHours)||5)?(Number(s.tiffinRate)||40):0}
+function calculate(){
+ const arr=recordsThisMonth().map(x=>x[1]),s=data.settings;
+ const present=arr.filter(x=>x.status==='present').length,absent=arr.filter(x=>x.status==='absent').length;
+ const ot=arr.reduce((a,x)=>a+(+x.otHours||0),0),tiffin=arr.reduce((a,x)=>a+tiffinFor(x.otHours||0),0);
+ const extra=arr.reduce((a,x)=>a+(+x.otherEarning||0),0),dailyDed=arr.reduce((a,x)=>a+(+x.dayDeduction||0),0);
+ const basic=+s.basic||0,absDed=s.deductAbsent==='yes'?absent*(basic/(+s.divisor||26)):0;
+ const otPay=ot*(+s.otRate||0),gross=basic+otPay+tiffin+(+s.bonus||0)+(+s.otherIncome||0)+extra;
+ const deductions=absDed+(+s.monthlyDeduct||0)+dailyDed;
+ return {present,absent,ot,tiffin,otDays:arr.filter(x=>tiffinFor(x.otHours||0)>0).length,otPay,basic,absDed,extra,dailyDed,gross,deductions,total:Math.max(0,gross-deductions),recorded:arr.length};
+}
+function salaryCountdown(){const now=new Date(),day=Math.max(1,Math.min(31,Number(data.settings.payday)||1));let d=new Date(now.getFullYear(),now.getMonth(),Math.min(day,new Date(now.getFullYear(),now.getMonth()+1,0).getDate()));if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d=new Date(now.getFullYear(),now.getMonth()+1,Math.min(day,new Date(now.getFullYear(),now.getMonth()+2,0).getDate()));return {days:Math.ceil((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000),date:d.getDate()+' '+enMonths[d.getMonth()]+' '+d.getFullYear()}}
+function renderHome(){
+ const c=calculate();$('homeMonth').textContent=`${bnMonths[bnViewMonth]} ${bnDigits(bnViewYear)}`;
+ $('sTotal').textContent=money(c.total);$('sPresent').textContent=bnDigits(c.present)+' দিন';$('sLeave').textContent='অনুপস্থিতি: '+bnDigits(c.absent)+' দিন';
+ $('sOT').textContent=bnDigits(c.ot)+' ঘণ্টা';$('sTiffin').textContent=money(c.tiffin);$('sTiffinCount').textContent=bnDigits(c.otDays)+' দিন টিফিন';$('sTiffinCountBig').textContent=bnDigits(c.otDays)+' টি';const due=salaryCountdown();$('sSalaryDue').textContent=due.days===0?'আজ':bnDigits(due.days)+' দিন';$('sSalaryDate').textContent='বেতনের তারিখ: '+bnDigits(due.date);applyHomeWidgets();
+}
+function renderCalendar(){
+ const firstDate=bnMonthStart(bnViewYear,bnViewMonth),count=bnMonthLen(bnViewYear,bnViewMonth),first=firstDate.getDay();let html='';
+ weekShort.forEach(w=>html+=`<div class="calday">${w}</div>`);for(let i=0;i<first;i++)html+='<div></div>';
+ for(let n=1;n<=count;n++){
+  const d=new Date(firstDate);d.setDate(firstDate.getDate()+n-1);const k=keyDate(d),r=data.records[k]||{},events=eventsFor(k),st=r.status||(d.getDay()===5?'friday':''),label=events[0]?.name||r.customHoliday||'',eventHtml=label?`<span class="event">${escapeHtml(label)}</span>`:'';
+  html+=`<button class="calcell ${statusClass(st)} ${k===selectedDate?'selected':''} ${keyDate(today)===k?'today':''}" data-date="${k}" aria-label="${k} ${escapeHtml(label)}"><span class="en">${bnDigits(d.getDate())} ${enMonths[d.getMonth()].slice(0,3)}</span><span class="bn">${bnDigits(n)} ${bnMonths[bnViewMonth]}</span><span class="ar">${escapeHtml(hijriDate(d))} হি.</span>${eventHtml}</button>`;
+ }
+ $('calendarGrid').innerHTML=html;document.querySelectorAll('[data-date]').forEach(b=>b.addEventListener('click',()=>selectDate(b.dataset.date)));
+ $('calMonth').textContent=`${bnMonths[bnViewMonth]} ${bnDigits(bnViewYear)}`;
+ const last=new Date(firstDate);last.setDate(firstDate.getDate()+count-1);$('calSub').textContent=`ইংরেজি: ${bnDigits(firstDate.getDate())} ${enMonths[firstDate.getMonth()]} – ${bnDigits(last.getDate())} ${enMonths[last.getMonth()]} · ${bnDigits(count)} দিন`;
+ renderDayList();loadDayForm(selectedDate);
+}
+function selectDate(k){window.__dateWasClicked=true;selectedDate=k;const d=parseDate(k),bm=bnMonthOf(d);bnViewYear=bm.year;bnViewMonth=bm.month;viewYear=d.getFullYear();viewMonth=d.getMonth();$('dayEditorCard').classList.remove('hide');renderCalendar();renderHome();renderSalary()}
+function loadDayForm(k){
+ const d=parseDate(k),r=data.records[k]||{},ev=eventsFor(k);
+ $('editDateTitle').textContent=dateLabel(d);$('editWeekday').textContent=dayLabel(d);
+ const defaultStatus=r.status||(ev.some(x=>x.official)?'public':data.holidays?.[k]?'factory':d.getDay()===5?'friday':'present');
+ $('status').value=defaultStatus;$('holidayName').value=r.customHoliday||r.holidayName||data.holidays?.[k]||'';
+ $('otHours').value=r.otHours??'';$('workedHours').value=r.workedHours??'';$('otherEarning').value=r.otherEarning??'';$('dayDeduction').value=r.dayDeduction??'';$('dayNotes').value=r.notes||'';
+ $('tiffinDisplay').value=money(tiffinFor(r.otHours||0));$('dayEditorCard').classList.toggle('hide',!window.__dateWasClicked); 
+ $('dateStatus').textContent=statusText(defaultStatus);
+ $('holidayNameWrap').classList.toggle('hide',!['public','factory','casual','sick','annual','other'].includes(defaultStatus));
+ $('deleteDay').classList.toggle('hide',!data.records[k]);
+ const evbox=$('eventInfo');if(ev.length){evbox.classList.remove('hide');evbox.innerHTML='<b>ক্যালেন্ডারের দিবস / ছুটি:</b><br>'+ev.map(x=>`${escapeHtml(x.name)} <small>(${escapeHtml(x.type)})</small>`).join('<br>')}else{evbox.classList.add('hide');evbox.textContent=''}
+}
+$('status').addEventListener('change',()=>{$('dateStatus').textContent=statusText($('status').value);$('holidayNameWrap').classList.toggle('hide',!['public','factory','casual','sick','annual','other'].includes($('status').value))});
+$('otHours').addEventListener('input',()=>{$('tiffinDisplay').value=money(tiffinFor($('otHours').value))});
+$('saveDay').addEventListener('click',()=>{
+ const ot=Math.max(0,Number($('otHours').value)||0),status=$('status').value;
+ data.records[selectedDate]={status,customHoliday:['factory','public','casual','sick','annual','other'].includes(status)?$('holidayName').value.trim():'',holidayName:$('holidayName').value.trim(),otHours:ot,tiffinAmount:tiffinFor(ot),workedHours:Math.max(0,+$('workedHours').value||0),otherEarning:Math.max(0,+$('otherEarning').value||0),dayDeduction:Math.max(0,+$('dayDeduction').value||0),notes:$('dayNotes').value.trim(),updatedAt:new Date().toISOString()};
+ persist();toast('দিনের হিসাব সেভ হয়েছে');
+});
+$('deleteDay').addEventListener('click',()=>{if(confirm('এই দিনের হিসাব মুছে ফেলবেন?')){delete data.records[selectedDate];persist();toast('হিসাব মুছে ফেলা হয়েছে')}});
+function renderDayList(){
+ const arr=recordsThisMonth().reverse();$('recordCount').textContent=bnDigits(arr.length)+' দিন';
+ $('dayList').innerHTML=arr.length?arr.map(([k,r])=>{const d=parseDate(k),extras=[];if(+r.otHours)extras.push('OT '+r.otHours+' ঘণ্টা');if(tiffinFor(r.otHours))extras.push('টিফিন '+money(tiffinFor(r.otHours)));return `<div class="dayitem"><div><b>${dateLabel(d)} · ${daysBn[d.getDay()]}</b><small>${statusText(r.status)}${r.customHoliday?' — '+escapeHtml(r.customHoliday):''}${extras.length?' · '+extras.join(' · '):''}</small></div><button class="btn soft smallbtn" data-edit="${k}">এডিট</button></div>`}).join(''):'<div class="empty">এই মাসে এখনো কোনো হিসাব যোগ করা হয়নি</div>';
+ document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>selectDate(b.dataset.edit)));
+}
+function renderSalary(){
+ const c=calculate(),rows=[
+ ['মাসিক বেসিক বেতন',c.basic],['অনুপস্থিতির কর্তন',-c.absDed],
+ [`মোট OT (${c.ot} ঘণ্টা)`,c.otPay],[`টিফিন বিল (${c.otDays} দিন)`,c.tiffin],
+ ['অন্যান্য মাসিক আয়',(+data.settings.otherIncome||0)+c.extra],['বোনাস',+data.settings.bonus||0],
+ ['অন্যান্য কর্তন',-(+data.settings.monthlyDeduct||0)-c.dailyDed]
+ ];
+ $('rTotal').textContent=money(c.total);$('reportMonth').textContent=`${bnMonths[bnViewMonth]} ${bnDigits(bnViewYear)}`;
+ $('salaryRows').innerHTML=rows.map(([a,b])=>`<tr><td>${a}</td><td>${b<0?'-':''}${money(Math.abs(b))}</td></tr>`).join('')+`<tr><th>সর্বমোট আনুমানিক বেতন</th><th>${money(c.total)}</th></tr>`;
+}
+function loadSettings(){
+ const s=data.settings;['basic','divisor','otRate','bonus','tiffinRate','tiffinMinHours','otherIncome','monthlyDeduct','payday','deductAbsent'].forEach(k=>$(k).value=s[k]??'');
+ ['workerName','employeeId','factoryName','designation'].forEach(k=>$(k).value=s[k]||'');
+}
+$('saveSettings').addEventListener('click',()=>{
+ const s=data.settings;['basic','otRate','bonus','tiffinRate','tiffinMinHours','otherIncome','monthlyDeduct'].forEach(k=>s[k]=Math.max(0,+$(k).value||0));
+ s.divisor=+$('divisor').value||26;s.payday=Math.min(31,Math.max(1,+$('payday').value||1));s.deductAbsent=$('deductAbsent').value;
+ ['workerName','employeeId','factoryName','designation'].forEach(k=>s[k]=$(k).value.trim());
+ persist();toast('সেটিংস সেভ হয়েছে');
+});
+$('prevMonth').addEventListener('click',()=>{bnViewMonth--;if(bnViewMonth<0){bnViewMonth=11;bnViewYear--}selectedDate=keyDate(bnMonthStart(bnViewYear,bnViewMonth));const d=parseDate(selectedDate);viewYear=d.getFullYear();viewMonth=d.getMonth();window.__dateWasClicked=false;$('dayEditorCard').classList.add('hide');renderAll()});
+$('nextMonth').addEventListener('click',()=>{bnViewMonth++;if(bnViewMonth>11){bnViewMonth=0;bnViewYear++}selectedDate=keyDate(bnMonthStart(bnViewYear,bnViewMonth));const d=parseDate(selectedDate);viewYear=d.getFullYear();viewMonth=d.getMonth();window.__dateWasClicked=false;$('dayEditorCard').classList.add('hide');renderAll()});
+function applyHomeWidgets(){const cfg=data.settings.homeWidgets||{};document.querySelectorAll('[data-widget]').forEach(el=>el.classList.toggle('hide',cfg[el.dataset.widget]===false));document.querySelectorAll('[data-home-widget]').forEach(el=>el.checked=cfg[el.dataset.homeWidget]!==false)}
+$('toggleHomeCustomize').addEventListener('click',()=>$('homeCustomizeBody').classList.toggle('hide'));
+document.querySelectorAll('[data-home-widget]').forEach(el=>el.addEventListener('change',()=>{data.settings.homeWidgets=data.settings.homeWidgets||{};data.settings.homeWidgets[el.dataset.homeWidget]=el.checked;persist();toast('হোমপেজের পছন্দ সেভ হয়েছে')}));
+function renderAll(){renderHome();renderCalendar();renderSalary();loadSettings();renderReportPreview();renderCustomHolidays()}
+function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function exportBackup(){download(new Blob([JSON.stringify({app:'Amar.OT',version:3,data},null,2)],{type:'application/json'}),'Amar-OT-Backup-'+keyDate(new Date())+'.json');toast('ব্যাকআপ তৈরি হয়েছে')}
+function exportCSV(){
+ const rows=[['Date','Weekday','Duty / Leave','Holiday name','OT hours','Tiffin Tk','General duty hours','Other income','Deduction','Notes']];
+ recordsThisMonth().forEach(([k,r])=>rows.push([k,daysBn[parseDate(k).getDay()],statusText(r.status),r.customHoliday||'',r.otHours||0,tiffinFor(r.otHours||0),r.workedHours||0,r.otherEarning||0,r.dayDeduction||0,r.notes||'']));
+ const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'Amar-OT-'+bnViewYear+'-'+(bnViewMonth+1)+'.csv');
+}
+$('restoreFile').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const j=JSON.parse(await f.text()),incoming=j.data||j;if(!incoming.records||!incoming.settings)throw Error('bad');
+  if(confirm('ব্যাকআপের তথ্য বর্তমান হিসাবের সঙ্গে যোগ করবেন?')){data.settings={...data.settings,...incoming.settings};data.records={...data.records,...incoming.records};data.holidays={...data.holidays,...(incoming.holidays||{})};persist();toast('ব্যাকআপ Restore হয়েছে')}
+ }catch(err){toast('ব্যাকআপ ফাইলটি সঠিক নয়')}e.target.value='';
+});
+function dayMoney(r){const ot=Number(r.otHours)||0;return ot*(Number(data.settings.otRate)||0)+tiffinFor(ot)+(Number(r.otherEarning)||0)-(Number(r.dayDeduction)||0)}
+function reportData(){const start=bnMonthStart(bnViewYear,bnViewMonth),days=bnMonthLen(bnViewYear,bnViewMonth),rows=[];for(let n=1;n<=days;n++){const d=new Date(start);d.setDate(start.getDate()+n-1);const k=keyDate(d),r=data.records[k]||{},events=eventsFor(k);rows.push({d,k,r,events,total:dayMoney(r)})}return rows}
+function reportMarkup(){const c=calculate(),rows=reportData(),saved=rows.filter(x=>data.records[x.k]);const s=data.settings;return `<div class="report-sheet"><div class="report-head"><div><h2>🧾 Amar.OT — মাসিক হিসাব</h2><div>${bnMonths[bnViewMonth]} ${bnDigits(bnViewYear)} · ${enMonths[bnMonthStart(bnViewYear,bnViewMonth).getMonth()]} – ${enMonths[(new Date(bnMonthStart(bnViewYear,bnViewMonth).getTime()+ (bnMonthLen(bnViewYear,bnViewMonth)-1)*86400000)).getMonth()]}</div><small>${escapeHtml(s.workerName||'কর্মীর নাম দেওয়া হয়নি')} ${s.employeeId?'· ID: '+escapeHtml(s.employeeId):''} ${s.factoryName?'· '+escapeHtml(s.factoryName):''}</small></div><b>মাসিক রিপোর্ট</b></div><table class="report-table"><thead><tr><th>তারিখ / বার</th><th>অবস্থা / ছুটি</th><th>ডিউটি ঘণ্টা</th><th>OT ঘণ্টা</th><th>OT টাকা</th><th>টিফিন</th><th>অন্যান্য</th><th>দৈনিক মোট</th></tr></thead><tbody>${rows.map(x=>{const r=x.r,ot=+r.otHours||0;return `<tr><td>${bnDigits(x.d.getDate())} ${daysBn[x.d.getDay()].slice(0,3)}</td><td>${escapeHtml(statusText(r.status|| (x.d.getDay()===5?'friday':'')))}${r.customHoliday?' · '+escapeHtml(r.customHoliday):x.events.length?' · '+escapeHtml(x.events[0].name):''}</td><td>${+r.workedHours?bnDigits(r.workedHours):'—'}</td><td>${ot?bnDigits(ot):'—'}</td><td>${ot?money(ot*(+s.otRate||0)):'—'}</td><td>${tiffinFor(ot)?money(tiffinFor(ot)):'—'}</td><td>${(+r.otherEarning||0)?money(r.otherEarning):'—'}</td><td>${(ot||r.workedHours||r.otherEarning||r.dayDeduction)?money(x.total):'—'}</td></tr>`}).join('')}</tbody></table><div class="report-summary"><div><b>📌 মাসের সারসংক্ষেপ</b><span>উপস্থিতি: ${bnDigits(c.present)} দিন · অনুপস্থিতি: ${bnDigits(c.absent)} দিন</span><span>মোট OT: ${bnDigits(c.ot)} ঘণ্টা · টিফিন: ${bnDigits(c.otDays)} টি (${money(c.tiffin)})</span><span>জেনারেল ডিউটি: ${bnDigits(rows.reduce((a,x)=>a+(+x.r.workedHours||0),0))} ঘণ্টা · OT টাকা: ${money(c.otPay)}</span></div><div><b>💰 বেতন ও বিল</b><span>বেসিক: ${money(c.basic)} · বোনাস: ${money(+s.bonus||0)}</span><span>অন্যান্য আয়: ${money(c.extra+(+s.otherIncome||0))} · কর্তন: ${money(c.deductions)}</span><strong>সর্বমোট: ${money(c.total)}</strong></div></div><div class="selected-dates"><b>🗓️ আপনার হিসাব সেভ করা তারিখের তালিকা (${bnDigits(saved.length)} দিন):</b> ${saved.length?saved.map(x=>`${bnDigits(x.d.getDate())} ${bnMonths[bnViewMonth]} — OT ${bnDigits(+x.r.otHours||0)}ঘ., টিফিন ${money(tiffinFor(x.r.otHours||0))}, মোট ${money(x.total)}`).join('  •  '):'এই মাসে কোনো তারিখে হিসাব সেভ করা হয়নি।'}</div><div class="report-foot">Amar.OT · এই রিপোর্ট আপনার ফোনে সংরক্ষিত দৈনিক তথ্য থেকে তৈরি</div></div>`}
+function renderReportPreview(){const el=$('reportPreview');if(el)el.innerHTML=reportMarkup()}
+function buildReportCanvas(){const rows=reportData(),c=calculate(),s=data.settings,W=1800,H=1273,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#163b68';x.fillRect(0,0,W,120);x.fillStyle='#fff';x.font='bold 38px sans-serif';x.fillText('🧾 Amar.OT — মাসিক হিসাব',55,54);x.font='24px sans-serif';x.fillText(`${bnMonths[bnViewMonth]} ${bnViewYear}`,55,92);x.textAlign='right';x.fillText(`${s.workerName||'কর্মী'} ${s.factoryName?'· '+s.factoryName:''}`,W-55,92);x.textAlign='left';
+ const cols=[55,230,510,690,850,1060,1260,1460,1740],heads=['তারিখ / বার','অবস্থা / ছুটি','ডিউটি ঘ.','OT ঘণ্টা','OT টাকা','টিফিন','অন্যান্য','দৈনিক মোট'];let y=145;x.fillStyle='#eaf1f8';x.fillRect(45,y,W-90,32);x.fillStyle='#193b60';x.font='bold 18px sans-serif';heads.forEach((h,i)=>x.fillText(h,cols[i]+7,y+22));y+=32;
+ rows.forEach((q,i)=>{if(i%2===0){x.fillStyle='#f7f9fc';x.fillRect(45,y,W-90,20)}const r=q.r,ot=+r.otHours||0,st=statusText(r.status||(q.d.getDay()===5?'friday':''));const vals=[`${q.d.getDate()} ${daysBn[q.d.getDay()].slice(0,3)}`,st+(r.customHoliday?' · '+r.customHoliday:q.events.length?' · '+q.events[0].name:''),+r.workedHours?String(r.workedHours):'—',ot?String(ot):'—',ot?money(ot*(+s.otRate||0)):'—',tiffinFor(ot)?money(tiffinFor(ot)):'—',+r.otherEarning?money(r.otherEarning):'—',(ot||r.workedHours||r.otherEarning||r.dayDeduction)?money(q.total):'—'];x.fillStyle='#26364a';x.font='15px sans-serif';vals.forEach((v,j)=>{x.save();x.beginPath();x.rect(cols[j]+5,y,cols[j+1]-cols[j]-10,20);x.clip();x.fillText(String(v),cols[j]+7,y+15);x.restore()});x.strokeStyle='#e6ebf1';x.beginPath();x.moveTo(45,y+20);x.lineTo(W-45,y+20);x.stroke();y+=20});
+ y+=12;x.fillStyle='#eaf5f0';x.fillRect(45,y,W-90,96);x.fillStyle='#184f3c';x.font='bold 22px sans-serif';x.fillText('📌 মাসের সারসংক্ষেপ',65,y+25);x.font='18px sans-serif';x.fillText(`উপস্থিতি ${c.present} দিন  |  অনুপস্থিতি ${c.absent} দিন  |  মোট OT ${c.ot} ঘণ্টা  |  টিফিন ${c.otDays} টি (${money(c.tiffin)})  |  OT টাকা ${money(c.otPay)}`,65,y+53);x.font='bold 24px sans-serif';x.fillText(`সর্বমোট বেতন ও বিল: ${money(c.total)}`,65,y+82);y+=108;
+ const saved=rows.filter(q=>data.records[q.k]);x.fillStyle='#183c63';x.font='bold 19px sans-serif';x.fillText(`🗓️ হিসাব সেভ করা তারিখের তালিকা (${saved.length} দিন):`,55,y);y+=27;x.fillStyle='#344256';x.font='13px sans-serif';let line='';saved.forEach(q=>{const r=q.r,t=`${q.d.getDate()} ${bnMonths[bnViewMonth]}: OT ${+r.otHours||0}ঘ., টিফিন ${tiffinFor(r.otHours||0)}, মোট ${money(q.total)}  •  `;if(x.measureText(line+t).width>W-110){x.fillText(line,55,y);y+=18;line=''}line+=t});if(line)x.fillText(line,55,y);x.fillStyle='#8492a3';x.font='13px sans-serif';x.fillText('Amar.OT · ফোনে সংরক্ষিত তথ্য থেকে তৈরি',55,H-20);return cv}
+function downloadReportImage(){const cv=buildReportCanvas();cv.toBlob(b=>download(b,`Amar-OT-${bnViewYear}-${String(bnViewMonth+1).padStart(2,'0')}.jpg`),'image/jpeg',.92);toast('🖼️ মাসিক JPG তৈরি হচ্ছে')}
+function downloadReportPNG(){const cv=buildReportCanvas();cv.toBlob(b=>download(b,`Amar-OT-${bnViewYear}-${String(bnViewMonth+1).padStart(2,'0')}.png`),'image/png');toast('🌄 মাসিক PNG তৈরি হচ্ছে')}
+function printReport(){renderSalary();const html=reportMarkup();const w=window.open('','_blank');if(!w){toast('প্রিন্টের জন্য ব্রাউজারের popup অনুমতি দিন');return}w.document.write(`<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amar.OT মাসিক রিপোর্ট</title><style>@page{size:A4 landscape;margin:6mm}*{box-sizing:border-box}body{font-family:Arial,"Noto Sans Bengali",sans-serif;color:#1d2d40;margin:0}.report-sheet{width:100%;font-size:7.2pt}.report-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1d5b91;padding:0 0 5px;margin-bottom:5px}.report-head h2{font-size:15pt;margin:0 0 3px}.report-head small{font-size:7pt}.report-table{width:100%;border-collapse:collapse;font-size:7pt}.report-table th{background:#eaf1f8;text-align:left}.report-table td,.report-table th{padding:2px 3px;border:1px solid #dce4ed;line-height:1.12}.report-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}.report-summary>div{border:1px solid #dbe6ed;background:#f7fafc;padding:4px 6px;display:flex;flex-direction:column;gap:2px}.report-summary b{font-size:8pt}.report-summary strong{font-size:10pt;color:#08724d}.selected-dates{font-size:6.5pt;line-height:1.3;margin-top:5px;border-top:1px solid #dce4ed;padding-top:4px}.report-foot{font-size:6pt;color:#8492a3;margin-top:3px}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style><body>${html}<script>window.onload=()=>{setTimeout(()=>window.print(),250)}<\/script></body></html>`);w.document.close()}
+function renderCustomHolidays(){const el=$('customHolidayList');if(!el)return;const a=Object.entries(data.holidays||{}).sort((x,y)=>x[0].localeCompare(y[0]));el.innerHTML=a.length?a.map(([k,v])=>`<div class="dayitem"><div><b>${escapeHtml(k)}</b><small>🏭 ${escapeHtml(v)}</small></div><button class="btn danger smallbtn" data-holiday-del="${k}">🗑️ মুছুন</button></div>`).join(''):'<div class="empty">নিজে যোগ করা কারখানার ছুটি নেই</div>';document.querySelectorAll('[data-holiday-del]').forEach(b=>b.addEventListener('click',()=>{delete data.holidays[b.dataset.holidayDel];persist();renderCustomHolidays()}))}
+$('addCustomHoliday').addEventListener('click',()=>{const d=$('holidayDate').value,n=$('customHolidayName').value.trim();if(!d||!n){toast('তারিখ ও ছুটির নাম লিখুন');return}data.holidays=data.holidays||{};data.holidays[d]=n;persist();$('holidayDate').value='';$('customHolidayName').value='';renderCustomHolidays();toast('কারখানার ছুটি যোগ হয়েছে')});
+function applyTheme(){const dark=data.theme==='dark';document.body.classList.toggle('dark',dark);document.documentElement.style.setProperty('--bg',dark?'#101a2a':'#f3f6fb');document.documentElement.style.setProperty('--card',dark?'#19263a':'#fff');document.documentElement.style.setProperty('--ink',dark?'#eff5ff':'#17263d');document.documentElement.style.setProperty('--line',dark?'#2b3a50':'#e4eaf2');$('themeBtn').textContent=dark?'☀️':'🌙'}
+$('themeBtn').addEventListener('click',()=>{data.theme=data.theme==='dark'?'light':'dark';applyTheme();localStorage.setItem(STORE,JSON.stringify(data));});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').hidden=false});
+$('installBtn').addEventListener('click',async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').hidden=true}else toast('ব্রাউজারের মেনু থেকে Add to Home screen চাপুন')});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+applyTheme();$('dayEditorCard').classList.add('hide');window.__dateWasClicked=false;renderAll();
+</script>
+</body>
+</html>
